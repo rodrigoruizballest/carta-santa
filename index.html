@@ -1,0 +1,42 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Querido Santa</title><meta property="og:title" content="Querido Santa 🎅"><meta property="og:description" content="Llena tu carta y mándala.">
+<style>*{box-sizing:border-box}body{margin:0;background:#2f5d43;font-family:Georgia,serif;color:#3a2a22;padding:14px}
+main{max-width:620px;margin:auto;background:#fbf6ea;border:3px solid #a3202a;outline:1px solid #fbf6ea;border-radius:6px;padding:26px 20px 30px}
+h1{font-family:"Snell Roundhand","Segoe Script","Dancing Script",cursive;color:#a3202a;text-align:center;font-size:42px;margin:0}
+.s{text-align:center;letter-spacing:2px;color:#2f5d43;margin:4px 0 16px;font-size:15px}
+label.t,legend{display:block;color:#2f5d43;font-weight:bold;font-size:18px;margin:22px 0 6px;padding:0}fieldset{border:0;padding:0;margin:0}
+input[type=text],textarea{width:100%;font:17px Georgia,serif;color:#3a2a22;background:#fffdf7;border:1px solid #b99b7a;border-radius:6px;padding:11px}
+textarea{min-height:76px;resize:vertical}.d{margin-bottom:14px}.d input+input{margin-top:6px;font-size:16px}
+.o label{display:block;font-size:17px;padding:8px 0}.o input{width:20px;height:20px;accent-color:#a3202a;vertical-align:-4px;margin-right:8px}
+button{width:100%;border:0;border-radius:8px;padding:16px;font:bold 18px Georgia,serif;margin-top:14px;cursor:pointer}
+#w{background:#a3202a;color:#fff;margin-top:28px}#c{background:#e9dfc8;color:#3a2a22}
+#m{text-align:center;font-size:16px;min-height:22px;margin:12px 0 0;color:#2f5d43}.p{font-size:15px;color:#6b5548;text-align:center;margin:14px 0 0}</style></head><body><main>
+<h1>Querido Santa</h1><div class="s">NAVIDAD 2026 🎄</div><form id="f">
+<label class="t" for="nombre">Me llamo</label><input type="text" id="nombre" name="nombre">
+<fieldset class="o"><legend>Este año me porté</legend><label><input type="radio" name="porte" value="Muy bien">Muy bien</label><label><input type="radio" name="porte" value="Bien, casi siempre">Bien, casi siempre</label><label><input type="radio" name="porte" value="Mejor no preguntes">Mejor no preguntes</label></fieldset>
+<label class="t" for="porque">Y merezco regalo porque</label><textarea id="porque" name="porque"></textarea>
+<fieldset><legend>Lo que más quiero</legend>
+<div class="d"><input type="text" name="d1" aria-label="Deseo 1" placeholder="1."><input type="text" name="e1" aria-label="Detalle del deseo 1" placeholder="Talla, color o link"></div>
+<div class="d"><input type="text" name="d2" aria-label="Deseo 2" placeholder="2."><input type="text" name="e2" aria-label="Detalle del deseo 2" placeholder="Talla, color o link"></div>
+<div class="d"><input type="text" name="d3" aria-label="Deseo 3" placeholder="3."><input type="text" name="e3" aria-label="Detalle del deseo 3" placeholder="Talla, color o link"></div></fieldset>
+<label class="t" for="chico">Algo chiquito que me haría feliz</label><input type="text" id="chico" name="chico">
+<label class="t" for="plan">Un plan o lugar que se me antoja</label><input type="text" id="plan" name="plan">
+<label class="t" for="no">Lo que NO quiero que me traigas</label><input type="text" id="no" name="no">
+<button id="w" type="submit">Enviar por WhatsApp 🎅</button><button id="c" type="button">Copiar mi carta</button></form>
+<p id="m" role="status"></p><p class="p">Se abre WhatsApp con tu carta escrita. Solo falta picar enviar.</p></main>
+<script>
+const f=document.getElementById('f'),m=document.getElementById('m'),K='carta-santa-2026';
+const to=/^#\d{10,15}$/.test(location.hash)?location.hash.slice(1):'';
+const v=n=>(new FormData(f).get(n)||'').toString().trim();
+try{const s=JSON.parse(localStorage.getItem(K)||'{}');for(const k in s)if(f.elements[k])f.elements[k].value=s[k]}catch(e){}
+f.addEventListener('input',()=>{try{localStorage.setItem(K,JSON.stringify(Object.fromEntries(new FormData(f))))}catch(e){}});
+function carta(){const L=['🎅 *Querido Santa*'],a=(t,x)=>{if(x)L.push('',`*${t}*`,x)};
+a('Me llamo',v('nombre'));a('Este año me porté',v('porte'));a('Y merezco regalo porque',v('porque'));
+const d=[1,2,3].filter(i=>v('d'+i)||v('e'+i)).map(i=>`${i}. ${v('d'+i)}${v('e'+i)?`\n   Detalle: ${v('e'+i)}`:''}`).join('\n');
+a('Lo que más quiero',d);a('Algo chiquito que me haría feliz',v('chico'));a('Un plan o lugar que se me antoja',v('plan'));a('Lo que NO quiero',v('no'));
+return L.length>1?L.join('\n')+'\n\nPrometo dejarte galletas 🍪':''}
+f.addEventListener('submit',e=>{e.preventDefault();const t=carta();if(!t){m.textContent='Escribe algo primero, Santa no adivina.';return}
+location.href='https://wa.me/'+to+'?text='+encodeURIComponent(t)});
+document.getElementById('c').onclick=async()=>{const t=carta();if(!t){m.textContent='Escribe algo primero, Santa no adivina.';return}
+try{await navigator.clipboard.writeText(t);m.textContent='Copiada. Pégala donde quieras.'}catch(e){m.textContent='No se pudo copiar. Usa el botón de WhatsApp.'}};
+</script></body></html>
